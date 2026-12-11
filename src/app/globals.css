@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f2;
+  --foreground: #141210;
+  --card: #ffffff;
+  --card-foreground: #141210;
+  --muted: #f2eadc;
+  --muted-foreground: #6e655a;
+  --border: #e5dac4;
+  --gold: #c6a15b;
+  --gold-dark: #9e7b38;
+  --obsidian: #0d0c0b;
+  --ivory: #faf7f2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-obsidian: var(--obsidian);
+  --color-ivory: var(--ivory);
+  --font-sans: var(--font-sans-jakarta), "Plus Jakarta Sans", Arial, sans-serif;
+  --font-serif: var(--font-serif-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-luxury {
+  font-family: var(--font-serif);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-luxury {
+  background: linear-gradient(90deg, #efe7d8 25%, #f8f3ea 50%, #efe7d8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
