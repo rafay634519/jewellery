@@ -27,6 +27,7 @@ export async function POST(req: Request) {
     );
   }
 
+  try {
   const email = parsed.data.email.toLowerCase().trim();
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
@@ -49,4 +50,11 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json({ user }, { status: 201 });
+  } catch (err) {
+    console.error("[register] failed", err);
+    return NextResponse.json(
+      { error: "Service temporarily unavailable. Please try again shortly." },
+      { status: 503 }
+    );
+  }
 }
