@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, Truck, RefreshCw, Lock, Star, Share2 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { HeroSlider } from "@/components/store/HeroSlider";
+import { HeroSlider, type HeroSlide } from "@/components/store/HeroSlider";
 import { ProductCard } from "@/components/store/ProductCard";
 import { Button } from "@/components/ui/button";
 
@@ -42,28 +42,28 @@ const FALLBACK_TESTIMONIALS = [
 ];
 
 const MOCK_BANNERS = [
-  { id: "mock-banner-1", title: "Bridal Gold Collection", subtitle: "Handcrafted 22K heirloom pieces", imageUrl: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80", link: "/shop", linkLabel: "Shop Bridal" },
-  { id: "mock-banner-2", title: "Elegant Earrings", subtitle: "Kundan & polki designs", imageUrl: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80", link: "/earrings", linkLabel: "Shop Earrings" },
+  { id: "mock-banner-1", title: "Bridal Gold Collection", subtitle: "Handcrafted 22K heirloom pieces", imageUrl: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80", ctaLink: "/shop", ctaText: "Shop Bridal" },
+  { id: "mock-banner-2", title: "Elegant Earrings", subtitle: "Kundan & polki designs", imageUrl: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80", ctaLink: "/earrings", ctaText: "Shop Earrings" },
 ];
 
 const MOCK_CATEGORIES = [
-  { id: "mock-cat-1", name: "Rings", slug: "rings", imageUrl: null, requiresSizes: false },
-  { id: "mock-cat-2", name: "Earrings", slug: "earrings", imageUrl: null, requiresSizes: false },
-  { id: "mock-cat-3", name: "Bridal", slug: "bridal", imageUrl: null, requiresSizes: false },
+  { id: "mock-cat-1", name: "Rings", slug: "rings", imageUrl: null as string | null, description: null as string | null, requiresSizes: false },
+  { id: "mock-cat-2", name: "Earrings", slug: "earrings", imageUrl: null as string | null, description: null as string | null, requiresSizes: false },
+  { id: "mock-cat-3", name: "Bridal", slug: "bridal", imageUrl: null as string | null, description: null as string | null, requiresSizes: false },
 ];
 
 const MOCK_PRODUCTS = [
-  { id: "mock-prod-1", name: "Shahi Polki Solitaire Ring", slug: "shahi-polki-solitaire-ring", description: "Handcrafted 22K gold ring", price: 85000, salePrice: null, sku: "RING-001", stockQuantity: 10, isAvailable: true, isNewArrival: true, isBestSeller: true, isFeatured: true, category: { name: "Rings", requiresSizes: false }, images: [{ url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" }], sizes: [] },
-  { id: "mock-prod-2", name: "Noor Kundan Jhumkas", slug: "noor-kundan-jhumkas", description: "Traditional kundan earrings", price: 45000, salePrice: null, sku: "EAR-001", stockQuantity: 5, isAvailable: true, isNewArrival: false, isBestSeller: false, isFeatured: true, category: { name: "Earrings", requiresSizes: false }, images: [{ url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" }], sizes: [] },
-  { id: "mock-prod-3", name: "Classic 22K Band", slug: "classic-22k-band", description: "Timeless gold band", price: 65000, salePrice: null, sku: "RING-002", stockQuantity: 8, isAvailable: true, isNewArrival: false, isBestSeller: true, isFeatured: false, category: { name: "Rings", requiresSizes: false }, images: [{ url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" }], sizes: [] },
-  { id: "mock-prod-4", name: "Heritage Polki Set", slug: "heritage-polki-set", description: "Bridal polki jewellery set", price: 150000, salePrice: null, sku: "SET-001", stockQuantity: 2, isAvailable: true, isNewArrival: true, isBestSeller: false, isFeatured: true, category: { name: "Bridal", requiresSizes: false }, images: [{ url: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" }], sizes: [] },
+  { id: "mock-prod-1", name: "Shahi Polki Solitaire Ring", slug: "shahi-polki-solitaire-ring", description: "Handcrafted 22K gold ring", price: 85000, salePrice: null as number | null, purity: null as string | null, weightGrams: null as number | null, sku: "RING-001", stockQuantity: 10, isAvailable: true, isNewArrival: true, isBestSeller: true, isFeatured: true, category: { name: "Rings", requiresSizes: false }, images: [{ altText: null as string | null, url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" }], sizes: [] as { sizeValue: string }[] },
+  { id: "mock-prod-2", name: "Noor Kundan Jhumkas", slug: "noor-kundan-jhumkas", description: "Traditional kundan earrings", price: 45000, salePrice: null as number | null, purity: null as string | null, weightGrams: null as number | null, sku: "EAR-001", stockQuantity: 5, isAvailable: true, isNewArrival: false, isBestSeller: false, isFeatured: true, category: { name: "Earrings", requiresSizes: false }, images: [{ altText: null as string | null, url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" }], sizes: [] as { sizeValue: string }[] },
+  { id: "mock-prod-3", name: "Classic 22K Band", slug: "classic-22k-band", description: "Timeless gold band", price: 65000, salePrice: null as number | null, purity: null as string | null, weightGrams: null as number | null, sku: "RING-002", stockQuantity: 8, isAvailable: true, isNewArrival: false, isBestSeller: true, isFeatured: false, category: { name: "Rings", requiresSizes: false }, images: [{ altText: null as string | null, url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" }], sizes: [] as { sizeValue: string }[] },
+  { id: "mock-prod-4", name: "Heritage Polki Set", slug: "heritage-polki-set", description: "Bridal polki jewellery set", price: 150000, salePrice: null as number | null, purity: null as string | null, weightGrams: null as number | null, sku: "SET-001", stockQuantity: 2, isAvailable: true, isNewArrival: true, isBestSeller: false, isFeatured: true, category: { name: "Bridal", requiresSizes: false }, images: [{ altText: null as string | null, url: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80" }], sizes: [] as { sizeValue: string }[] },
 ];
 
 const MOCK_SETTING = { id: "default", storeName: "Al Aisha Jewellers", instagramHandle: "@alaishajewellers", instagramUrl: "https://instagram.com/alaishajewellers" };
 
 export default async function HomePage() {
-  let banners = MOCK_BANNERS;
-  let categories = MOCK_CATEGORIES;
+  let banners: HeroSlide[] = MOCK_BANNERS;
+  let categories: typeof MOCK_CATEGORIES = MOCK_CATEGORIES;
   let newArrivals = MOCK_PRODUCTS.slice(0, 4);
   let bestSellers = MOCK_PRODUCTS.slice(0, 4);
   let featured = MOCK_PRODUCTS.slice(0, 4);

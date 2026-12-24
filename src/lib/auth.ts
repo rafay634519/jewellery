@@ -1,5 +1,7 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
+import { randomBytes } from "crypto";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -14,9 +16,70 @@ const loginSchema = z.object({
   portal: z.enum(["admin", "customer"]).optional(),
 });
 
+const googleEnabled = Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
+  callbacks: {
+    ...authConfig.callbacks,
+    async signIn({ account, profile }) {
+      if (account?.provider !== "google") return true;
+      const email = profile?.email?.toLowerCase().trim();
+      // Only accept Google accounts with a verified email address
+      if (!email || profile?.email_verified !== true) return false;
+
+      const existing = await prisma.user.findUnique({ where: { email } });
+      if (existing) {
+        if (!existing.isActive) return false;
+        await prisma.user.update({
+          where: { id: existing.id },
+          data: { lastLoginAt: new Date() },
+        });
+        return true;
+      }
+
+      // First-time Google sign-in: create a customer account.
+      // Random password hash means password login is impossible until reset.
+      const passwordHash = await bcrypt.hash(randomBytes(32).toString("hex"), 10);
+      await prisma.user.create({
+        data: {
+          name: (profile?.name as string | undefined)?.trim() || email.split("@")[0],
+          email,
+          passwordHash,
+          role: "CUSTOMER",
+          lastLoginAt: new Date(),
+        },
+      });
+      return true;
+    },
+    async jwt({ token, user, account }) {
+      if (account?.provider === "google") {
+        // Replace Google's profile id with our database user id and role
+        const dbUser = await prisma.user.findUnique({
+          where: { email: (token.email as string).toLowerCase() },
+        });
+        if (!dbUser) return token;
+        token.id = dbUser.id;
+        token.role = dbUser.role;
+        token.name = dbUser.name;
+        return token;
+      }
+      if (user) {
+        token.id = user.id;
+        token.role = user.role as UserRole;
+      }
+      return token;
+    },
+  },
   providers: [
+    ...(googleEnabled
+      ? [
+          Google({
+            clientId: process.env.AUTH_GOOGLE_ID,
+            clientSecret: process.env.AUTH_GOOGLE_SECRET,
+          }),
+        ]
+      : []),
     Credentials({
       name: "Credentials",
       credentials: {

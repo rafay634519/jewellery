@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { CatalogView } from "@/components/store/CatalogView";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     "Shop 22K gold rings, polki solitaires, and heirloom bands in precision ring sizes at Al Aisha Jewellers Pakistan.",
 };
 
-const MOCK_RINGS_PRODUCTS = [];
+const MOCK_RINGS_PRODUCTS: ComponentProps<typeof CatalogView>["products"] = [];
 const MOCK_RINGS_CATEGORIES = [
   { id: "mock-cat-1", name: "Rings", slug: "rings" },
   { id: "mock-cat-2", name: "Earrings", slug: "earrings" },
