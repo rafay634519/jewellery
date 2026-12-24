@@ -58,6 +58,16 @@ export function StoreHeader({
     return () => clearTimeout(timer);
   }, [query]);
 
+  // Lock page scroll while the mobile menu is open
+  useEffect(() => {
+    if (!mobileMenu) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenu]);
+
   function toggleDirection() {
     const next = lang === "en" ? "ur" : "en";
     setLang(next);
@@ -78,7 +88,7 @@ export function StoreHeader({
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileMenu(true)}
-            className="lg:hidden p-2 -ml-2 text-[#141210]"
+            className="lg:hidden p-2.5 -ml-2.5 text-[#141210]"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -102,16 +112,16 @@ export function StoreHeader({
 
         {/* Center Wordmark */}
         <Link href="/" className="text-center shrink-0">
-          <span className="block font-serif text-xl sm:text-2xl lg:text-[28px] tracking-[0.12em] uppercase text-[#0d0c0b]">
+          <span className="block font-serif text-base min-[400px]:text-lg sm:text-2xl lg:text-[28px] tracking-[0.06em] sm:tracking-[0.12em] uppercase text-[#0d0c0b] whitespace-nowrap">
             {storeName}
           </span>
-          <span className="block text-[9px] uppercase tracking-[0.35em] text-[#9e7b38] -mt-1">
+          <span className="hidden sm:block text-[9px] uppercase tracking-[0.35em] text-[#9e7b38] -mt-1">
             Fine Jewellery · Pakistan
           </span>
         </Link>
 
         {/* Right: Utility Nav */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           <Link
             href="/track-order"
             className="hidden xl:inline-block text-xs uppercase tracking-[0.14em] text-[#4b433a] hover:text-[#9e7b38]"
@@ -138,7 +148,7 @@ export function StoreHeader({
 
           <Link
             href="/wishlist"
-            className="relative p-2 text-[#141210] hover:text-[#9e7b38]"
+            className="relative hidden sm:inline-flex p-2 text-[#141210] hover:text-[#9e7b38]"
             aria-label="Wishlist"
           >
             <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -159,7 +169,7 @@ export function StoreHeader({
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="relative p-2 text-[#141210] hover:text-[#9e7b38] cursor-pointer"
+            className="relative hidden lg:inline-flex p-2 text-[#141210] hover:text-[#9e7b38] cursor-pointer"
             aria-label="Open shopping bag"
           >
             <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />

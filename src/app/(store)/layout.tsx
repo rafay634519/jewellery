@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { CartProvider } from "@/components/store/CartContext";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { StoreFooter } from "@/components/store/StoreFooter";
+import { MobileBottomNav } from "@/components/store/MobileBottomNav";
 import { WhatsAppButton } from "@/components/store/WhatsAppButton";
 import { AnalyticsScript } from "@/components/AnalyticsScript";
 
@@ -25,7 +26,7 @@ export default async function StoreLayout({
   return (
     <CartProvider>
       <AnalyticsScript measurementId={setting?.gaMeasurementId} />
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col pb-16 lg:pb-0">
         <StoreHeader
           storeName={storeName}
           announcementText={announcementText}
@@ -40,6 +41,7 @@ export default async function StoreLayout({
           instagramUrl={setting?.instagramUrl || "https://instagram.com/alaishajewellers"}
           instagramHandle={setting?.instagramHandle || "@alaishajewellers"}
         />
+        <MobileBottomNav />
         <WhatsAppButton whatsappNumber={setting?.whatsappNumber || "923001234567"} />
       </div>
     </CartProvider>

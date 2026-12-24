@@ -32,9 +32,12 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -42,6 +45,25 @@ body {
 
 h1, h2, h3, h4, .font-luxury {
   font-family: var(--font-serif);
+}
+
+/* Prevent iOS Safari from zooming into inputs on focus */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @keyframes shimmer {
