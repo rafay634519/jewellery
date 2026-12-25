@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import crypto from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { mergeGuestWishlistIntoUser } from "@/lib/guest-merge";
 
 const GUEST_COOKIE = "aaj_guest_token";
 
@@ -13,6 +14,10 @@ export async function GET() {
 
   if (!session?.user?.id && !guestToken) {
     return NextResponse.json({ items: [] });
+  }
+
+  if (session?.user?.id && guestToken) {
+    await mergeGuestWishlistIntoUser(session.user.id, guestToken).catch(() => {});
   }
 
   const items = await prisma.wishlistItem.findMany({

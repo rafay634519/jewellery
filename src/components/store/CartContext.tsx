@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { X, ShoppingBag, Trash2, Plus, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,6 +67,7 @@ export function useCart() {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const { toast } = useToast();
+  const { data: session } = useSession();
   const [items, setItems] = useState<CartItemView[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -91,9 +93,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Re-load cart + wishlist on first load and whenever the user signs in/out
+  const userId = session?.user?.id;
   useEffect(() => {
     refreshCart();
-  }, [refreshCart]);
+  }, [refreshCart, userId]);
 
   const addToCart = useCallback(
     async ({

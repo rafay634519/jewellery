@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import crypto from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { mergeGuestCartIntoUser } from "@/lib/guest-merge";
 
 const GUEST_COOKIE = "aaj_guest_token";
 
@@ -17,6 +18,10 @@ async function getOrCreateCartContext(createIfMissing = false) {
 
   let cart = null;
   if (session?.user?.id) {
+    // Signed in: fold any guest cart from this browser into the account cart
+    if (guestToken) {
+      await mergeGuestCartIntoUser(session.user.id, guestToken).catch(() => {});
+    }
     cart = await prisma.cart.findUnique({
       where: { userId: session.user.id },
       include: {
