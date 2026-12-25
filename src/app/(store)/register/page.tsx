@@ -7,7 +7,6 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label, Card } from "@/components/ui/primitives";
-import { GoogleButton, OrDivider } from "@/components/store/GoogleButton";
 import { useToast } from "@/components/providers";
 
 export default function CustomerRegisterPage() {
@@ -65,9 +64,6 @@ export default function CustomerRegisterPage() {
             {error}
           </div>
         )}
-
-        <GoogleButton label="Sign up with Google" />
-        <OrDivider />
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
